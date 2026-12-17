@@ -193,13 +193,22 @@
     return { cen: ce, opcoes, anos, ganham: opcoes.filter(o => o.dif > 0).length, mip };
   }
 
+  // ---------- O que é obrigatório ----------
+  // Sem estes dados a conta não existe ou sai errada sem ninguém perceber (sem juros, o total caía pela metade).
+  // Um 0 digitado vale como resposta. Vazio, não.
+  const exigidos = c => [['valor', 'Valor financiado', num(c.valor) > 0], ['juros', 'Juros nominais ao ano', tem(c.juros)], ['prazo', 'Prazo de amortização', num(c.prazo) > 0], ['obra', 'Meses de obra', tem(c.obra)], ['data1', 'Data do 1º boleto', deISO(c.data1) != null]].map(([k, rot, ok]) => ({ k, rot, ok }));
+  // Não impedem a conta, mas sem eles o boleto estimado sai diferente do real. Com a tabela oficial, não fazem falta.
+  const ajudam = (c, usa) => (usa ? [] : [['taxa', 'Taxa de administração', tem(c.taxa)], ['dfi', 'Seguro DFI', tem(c.dfi)], ['mip1', 'Seguro MIP na amortização', tem(c.mip1)], ...(num(c.obra) > 0 ? [['b1', '1º boleto da obra', tem(c.b1)], ['bUlt', 'Último boleto da obra', tem(c.bUlt)]] : [])]).concat(semNome(c)).filter(x => !x[2]).map(([k, rot, , gente]) => ({ k, rot, gente: !!gente }));
+  const semNome = c => num(c.n) > 1 ? (c.pessoas || []).slice(0, num(c.n)).map((p, i) => [`pessoas.${i}.nome`, `Nome da pessoa ${i + 1}`, !!(p && p.nome), true]) : [];
+
   // ---------- Junta tudo ----------
-  function calcular(S, hoje) {
-    const c = S.contrato, pronto = num(c.valor) > 0 && num(c.prazo) > 0 && deISO(c.data1) != null, k = contrato(c);
-    if (!pronto) return { pronto, k };
+  // opc.aceita: faz a conta mesmo com dado faltando, como o Excel faz. Só para conferir contra a planilha.
+  function calcular(S, hoje, opc) {
+    const c = S.contrato, falta = exigidos(c).filter(x => !x.ok), pronto = opc && opc.aceita ? num(c.valor) > 0 && num(c.prazo) > 0 && deISO(c.data1) != null : !falta.length, k = contrato(c);
+    if (!pronto) return { pronto, k, falta, ajuda: [] };
     const y = ano(deISO(c.data1)), cal = calendario(S.feriados, y - 1, y + Math.ceil((num(c.obra) + num(c.prazo)) / 12) + 1);
     const t = tabelas(c, S.oficial, cal, k), r = resumo(t), pg = pagamentos(t, S.pagos, c, hoje);
-    return { pronto, k, cal, t, r, pg, q: quemPagou(c, pg, S.extras) };
+    return { pronto, k, cal, t, r, pg, q: quemPagou(c, pg, S.extras), falta, ajuda: ajudam(c, t.usa) };
   }
-  return { SEM, CEN, OPC, deISO, paraISO, ano, semana, maisMeses, num, tem, soma, feriadosDoAno, calendario, caiEm, pagarAte, contrato, obraCalc, amortCalc, tabelas, totais, resumo, pagamentos, quemPagou, simular, investir, calcular };
+  return { SEM, CEN, OPC, deISO, paraISO, ano, semana, maisMeses, num, tem, soma, feriadosDoAno, calendario, caiEm, pagarAte, contrato, obraCalc, amortCalc, tabelas, totais, resumo, pagamentos, quemPagou, simular, investir, exigidos, calcular };
 });
