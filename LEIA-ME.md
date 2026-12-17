@@ -71,7 +71,9 @@ Se você já marcou coisas na versão do Claude, abra ela, toque em **Baixar uma
 Sem framework e sem servidor. Cada arquivo tem um papel:
 
 - `engine.js`: as contas do financiamento, iguais às da planilha original.
-- `app.js`, `graficos.js`, `temas.css`: telas, gráficos e visuais.
+- `app.js`, `graficos.js`: telas e gráficos.
+- `sistema.css` e `pecas.js`: o sistema visual, igual no app da CAIXA e no da construtora. Medidas, cores e peças (cartão, linha que abre, boleto, filtro, janelas, botão). Mudou um, copie para o outro app.
+- `temas.css`: cores e letras dos 4 visuais.
 - `importa.js`: lê o `.xlsx` do modelo.
 - `abas.js`: transforma os dados em abas e as abas em dados. Também junta mudanças de dois aparelhos.
 - `sincronia.js`: login e conversa com o Google.

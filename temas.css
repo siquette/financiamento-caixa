@@ -7,76 +7,51 @@
 :root:root[data-tema=neon] h1,:root:root[data-tema=neon] h2,:root:root[data-tema=neon] h3,:root:root[data-tema=neon] .num{font-family:"Chakra Petch",sans-serif;letter-spacing:-.01em}
 :root:root[data-tema=neon] table,:root:root[data-tema=neon] .bols .v,:root:root[data-tema=neon] .comp b,:root:root[data-tema=neon] .bh .t b,:root:root[data-tema=neon] input{font-family:"JetBrains Mono",monospace!important;letter-spacing:-.03em}
 :root:root[data-tema=neon] td:first-child,:root:root[data-tema=neon] th{font-family:"Chakra Petch",sans-serif;letter-spacing:0}
-:root:root[data-tema=neon] #topo{background:repeating-linear-gradient(0deg,rgba(53,234,255,.045) 0 1px,transparent 1px 4px),var(--pet);border-bottom:2px solid var(--mg)}
-:root:root[data-tema=neon] #topo h1{font-size:20px;font-weight:600}
-:root:root[data-tema=neon] #est,:root:root[data-tema=neon] .her p,:root:root[data-tema=neon] #topo .leg{color:var(--mut)}
-:root:root[data-tema=neon] .her .num{color:var(--cy);text-shadow:0 0 22px rgba(53,234,255,.45),2px 0 0 rgba(143,107,255,.8);font-weight:700}
 :root:root[data-tema=neon] #faixa{background:#1b1830;color:var(--ink);border-bottom:1px solid var(--lin)}
 :root:root[data-tema=neon] #faixa .bt{color:var(--am)}
 :root:root[data-tema=neon] #faixa .bt.p{color:#14120a;background:var(--am);border-color:var(--am)}
 :root:root[data-tema=neon] h2{font-weight:700}
 :root:root[data-tema=neon] h2::after{content:"";display:block;width:34px;height:3px;background:var(--mg);margin-top:6px}
-:root:root[data-tema=neon] .prox{border:0;border-radius:0;background:var(--cy);position:relative;padding:18px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));isolation:isolate}
-:root:root[data-tema=neon] .prox::before{content:"";position:absolute;inset:1.5px;background:#110c1f;clip-path:polygon(0 0,calc(100% - 19.5px) 0,100% 19.5px,100% 100%,19.5px 100%,0 calc(100% - 19.5px));z-index:-1}
 :root:root[data-tema=neon] .bt{border-radius:0;border-color:var(--cy);color:var(--cy);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 :root:root[data-tema=neon] .bt.a{color:#14120a;background:var(--am)}
 :root:root[data-tema=neon] .bt.p{background:var(--cy);color:#061418;border-color:var(--cy)}
 :root:root[data-tema=neon] .bt.l{clip-path:none;color:var(--cy)}
-:root:root[data-tema=neon] .bols .bt{border:0;background:#1a2438}
-:root:root[data-tema=neon] .bols .bt.f{background:var(--okf);color:var(--ok)}
-:root:root[data-tema=neon] input:not([type=checkbox]):not([type=file]),:root:root[data-tema=neon] select,:root:root[data-tema=neon] textarea,:root:root[data-tema=neon] .tag,:root:root[data-tema=neon] .chips button{border-radius:0}
+:root:root[data-tema=neon] input:not([type=checkbox]):not([type=file]),:root:root[data-tema=neon] select,:root:root[data-tema=neon] textarea,:root:root[data-tema=neon] .chips button{border-radius:0}
+:root:root[data-tema=neon] .tag{border-radius:0}
 :root:root[data-tema=neon] .chips button{border-color:#4a3c78}
 :root:root[data-tema=neon] .chips button[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:#061418;font-weight:700}
 :root:root[data-tema=neon] .comp .fim{background:#2a270d;border-radius:0}
-:root:root[data-tema=neon] #nav{background:#0e0a1b;border-top:1px solid #3a2d63}
-:root:root[data-tema=neon] #nav a{font-family:"Chakra Petch",sans-serif;font-weight:500}
-:root:root[data-tema=neon] #nav a[aria-current] svg{background:var(--am);color:#14120a;border-radius:0;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+:root:root[data-tema=neon] #nav a{font-family:"Chakra Petch",sans-serif}
 :root:root[data-tema=neon] .bh .tr i{border-radius:0!important}
 :root:root[data-tema=neon] .comp .cab{margin-inline:-8px;padding-inline:8px}
 :root:root[data-tema=neon] .leg i{border-radius:0}
-:root:root[data-tema=neon] .bols .bt{color:var(--cy)}
 :root:root[data-tema=neon] .chips button{min-height:42px}
 
 /* ---------- terminal ---------- */
 :root:root[data-tema=terminal]{color-scheme:dark;--bg:#060a07;--ink:#c9f7d2;--mut:#7db58a;--lin:#1c3323;--sup:#0a110c;--pet:#060a07;--pet2:#0a110c;--am:#ffb52e;--campo:#1c1505;--campol:#a3741a;--ok:#3dff8f;--okf:transparent;--av:#ffb52e;--avf:transparent;--per:#ff7d6b;--perf:transparent;--s1:#1fae63;--s2:#3c9fd6;--s3:#c98a12;--s4:#e0604c;--q1:#a8f5c4;--q2:#2fae66;--q3:#1b5e39;--j-f:#060a07;--j-p:#ffb52e;--j-v:#ff7d6b;--j-o:#2c8f57;--j-a:#173d27;--j-g:#3dff8f;--j-t:#7db58a}
 :root:root[data-tema=terminal] body,:root:root[data-tema=terminal] h1,:root:root[data-tema=terminal] h2,:root:root[data-tema=terminal] h3,:root:root[data-tema=terminal] .num,:root:root[data-tema=terminal] #nav a,:root:root[data-tema=terminal] button,:root:root[data-tema=terminal] input,:root:root[data-tema=terminal] select{font-family:"JetBrains Mono",monospace!important;letter-spacing:-.035em}
 :root:root[data-tema=terminal] body{font-size:15px}
-:root:root[data-tema=terminal] #topo{border-bottom:1px dashed #2f6a43}
-:root:root[data-tema=terminal] #topo h1{font-size:18px;font-weight:700;color:#3dff8f}
 :root:root[data-tema=terminal] #topo h1::before{content:"~/ "; color:var(--mut)}
-:root:root[data-tema=terminal] #est,:root:root[data-tema=terminal] .her p,:root:root[data-tema=terminal] #topo .leg{color:var(--mut)}
-:root:root[data-tema=terminal] .her .num{color:#3dff8f;font-weight:800;font-size:clamp(30px,9.6vw,54px)!important;letter-spacing:-.06em}
-:root:root[data-tema=terminal] .her .num::after{content:"";display:inline-block;width:.5em;height:.85em;background:#3dff8f;margin-left:.12em;vertical-align:-.08em;animation:pis 1.1s steps(1) infinite}
-@keyframes pis{50%{opacity:0}}
 :root:root[data-tema=terminal] #faixa{background:#0a110c;color:var(--ink);border-bottom:1px dashed #2f6a43}
 :root:root[data-tema=terminal] #faixa .bt{color:var(--am)}
 :root:root[data-tema=terminal] #faixa .bt.p{color:#1a1000;background:var(--am);border-color:var(--am)}
 :root:root[data-tema=terminal] h2{font-size:18px;font-weight:700}
 :root:root[data-tema=terminal] h2::before{content:"> ";color:#3dff8f}
-:root:root[data-tema=terminal] .prox{border:1px solid #2f9b5b;border-radius:0;background:#0a110c}
-:root:root[data-tema=terminal] .prox .num{color:var(--ink);font-size:26px}
-:root:root[data-tema=terminal] .prox .nota::before{content:"# "}
 :root:root[data-tema=terminal] .bt{border-radius:0;border-width:1px;color:#3dff8f}
 :root:root[data-tema=terminal] .bt.a{color:#1a1000}
 :root:root[data-tema=terminal] .bt.p{background:#3dff8f;border-color:#3dff8f;color:#03150a}
 :root:root[data-tema=terminal] .bt.l{color:var(--ink)}
-:root:root[data-tema=terminal] .bols .bt{font-size:14px}
-:root:root[data-tema=terminal] .bols .bt.f{border:1px solid #2f6a43;color:#3dff8f}
 :root:root[data-tema=terminal] input:not([type=checkbox]):not([type=file]),:root:root[data-tema=terminal] select,:root:root[data-tema=terminal] .chips button{border-radius:0}
 :root:root[data-tema=terminal] .chips button{border-color:#2f6a43;padding-inline:10px;font-size:14px}
 :root:root[data-tema=terminal] .chips button[aria-pressed=true]{background:#3dff8f;border-color:#3dff8f;color:#03150a;font-weight:700}
 :root:root[data-tema=terminal] .tag{padding:0}
 :root:root[data-tema=terminal] .tag::before{content:"["}
 :root:root[data-tema=terminal] .tag::after{content:"]"}
-:root:root[data-tema=terminal] .t-A::before,:root:root[data-tema=terminal] .t-A::after{content:""}
 :root:root[data-tema=terminal] th,:root:root[data-tema=terminal] td,:root:root[data-tema=terminal] .bols li{border-bottom-style:dashed}
 :root:root[data-tema=terminal] table{font-size:14px}
 :root:root[data-tema=terminal] table.kv td:last-child,:root:root[data-tema=terminal] .bols b,:root:root[data-tema=terminal] .bols .v,:root:root[data-tema=terminal] .comp b{font-weight:700}
 :root:root[data-tema=terminal] .comp .fim{background:#1c1505;border-radius:0}
 :root:root[data-tema=terminal] .comp b{font-size:14px}
-:root:root[data-tema=terminal] #nav{background:#060a07;border-top:1px dashed #2f6a43}
-:root:root[data-tema=terminal] #nav a{font-size:12px!important;letter-spacing:-.07em}
-:root:root[data-tema=terminal] #nav a[aria-current] svg{background:#3dff8f;color:#03150a;border-radius:0}
 :root:root[data-tema=terminal] .bh .tr i{border-radius:0!important}
 :root:root[data-tema=terminal] .comp .cab{margin-inline:-8px;padding-inline:8px}
 :root:root[data-tema=terminal] .leg i{border-radius:0}
@@ -86,27 +61,18 @@
 :root:root[data-tema=painel]{color-scheme:dark;--bg:#12161b;--ink:#eef2f5;--mut:#9fabb6;--lin:#2a323b;--sup:#181d24;--pet:#0d1014;--pet2:#181d24;--am:#c8f542;--campo:#1e2413;--campol:#7b9630;--ok:#c8f542;--okf:#242c14;--av:#ffc56b;--avf:#33270f;--per:#ff8f70;--perf:#3a1d14;--s1:#86a818;--s2:#3f9fd0;--s3:#e0763a;--s4:#b070e0;--q1:#e2fa9c;--q2:#94b92a;--q3:#4f6419;--j-f:#0d1014;--j-p:#c8f542;--j-v:#ff8f70;--j-o:#5d6e7d;--j-a:#29323b;--j-g:#9fabb6;--j-t:#9fabb6}
 :root:root[data-tema=painel] body{font-family:"IBM Plex Sans",sans-serif}
 :root:root[data-tema=painel] h1,:root:root[data-tema=painel] h2,:root:root[data-tema=painel] h3,:root:root[data-tema=painel] .num,:root:root[data-tema=painel] #nav a{font-family:"Oxanium",sans-serif;letter-spacing:-.015em}
-:root:root[data-tema=painel] #topo{background:radial-gradient(circle,#262e37 1px,transparent 1.2px) 0 0/14px 14px,var(--pet);border-bottom:1px solid var(--lin)}
-:root:root[data-tema=painel] #topo h1{font-size:20px;font-weight:600}
-:root:root[data-tema=painel] #est,:root:root[data-tema=painel] .her p,:root:root[data-tema=painel] #topo .leg{color:var(--mut)}
-:root:root[data-tema=painel] .her .num{font-weight:700;color:#fff}
 :root:root[data-tema=painel] #faixa{background:#1c232b;color:var(--ink);border-bottom:1px solid var(--lin)}
 :root:root[data-tema=painel] #faixa .bt{color:var(--ink)}
 :root:root[data-tema=painel] #faixa .bt.p{color:#141a05;background:var(--am);border-color:var(--am)}
 :root:root[data-tema=painel] h2{font-weight:600}
-:root:root[data-tema=painel] .prox{border:1px solid var(--lin);border-radius:4px;background:linear-gradient(var(--am),var(--am)) 0 0/22px 2px no-repeat,linear-gradient(var(--am),var(--am)) 0 0/2px 22px no-repeat,linear-gradient(var(--am),var(--am)) 100% 100%/22px 2px no-repeat,linear-gradient(var(--am),var(--am)) 100% 100%/2px 22px no-repeat,var(--sup)}
 :root:root[data-tema=painel] .bt{border-radius:4px;border-color:#4a5663}
 :root:root[data-tema=painel] .bt.a{color:#141a05;border-color:var(--am)}
 :root:root[data-tema=painel] .bt.p{background:var(--am);border-color:var(--am);color:#141a05}
 :root:root[data-tema=painel] .bt.l{border-color:transparent}
-:root:root[data-tema=painel] .bols .bt.f{color:var(--ok)}
 :root:root[data-tema=painel] input:not([type=checkbox]):not([type=file]),:root:root[data-tema=painel] select{border-radius:4px}
 :root:root[data-tema=painel] .chips button{border-radius:4px;border-color:#3a4550}
 :root:root[data-tema=painel] .chips button[aria-pressed=true]{background:var(--ink);color:#12161b}
 :root:root[data-tema=painel] .comp .fim{background:#242c14;border-radius:4px}
-:root:root[data-tema=painel] #nav{background:#0d1014}
-:root:root[data-tema=painel] #nav a{font-weight:500}
-:root:root[data-tema=painel] #nav a[aria-current] svg{border-radius:4px;color:#141a05}
 :root:root[data-tema=painel] .bh .tr i{border-radius:0 2px 2px 0}
 :root:root[data-tema=painel] .comp .cab{margin-inline:-8px;padding-inline:8px}
 

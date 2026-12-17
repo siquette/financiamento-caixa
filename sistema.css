@@ -1,0 +1,100 @@
+/* Sistema visual dos apps CAIXA e Construtora. O arquivo é o mesmo nos dois.
+   Para mudar uma medida, uma cor ou uma peça, mude só aqui.
+
+   1. Medidas: 4 letras e 5 espaços. Nenhuma peça usa outro número.
+   2. Cores: cada uma quer dizer uma coisa só.
+        --feito   pagar e pago        --acao    dá para tocar        --alerta   venceu sem marcar
+   3. Peças: cartão, linha, boleto, filtro, janelas e botão. Quem monta é o pecas.js.
+   4. Regra: um botão forte por tela, e nada escrito duas vezes. */
+
+/* ---------- medidas ---------- */
+:root{--f1:14px;--f2:16px;--f3:20px;--f4:34px;--e1:4px;--e2:8px;--e3:16px;--e4:24px;--e5:32px;
+  --apoio:var(--mut);--linha:var(--lin);--raio:0px;--corte:none;--fio:0 solid transparent;--traco:solid}
+
+/* ---------- cores de cada visual ---------- */
+:root[data-tema=neon]{--sobe:#15102a;--linha:#2a2144;--acao:#35eaff;--feito:#f4ea2a;--no-feito:#14120a;--alerta:#ff5fae;--aqui:#f4ea2a;--corte:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+:root[data-tema=terminal]{--f1:13px;--f2:15px;--f3:18px;--f4:28px;--sobe:#0c150f;--linha:#1f3a28;--acao:#3dff8f;--feito:#ffb52e;--no-feito:#1a1000;--alerta:#ff7d6b;--aqui:#ffb52e;--fio:1px solid #2f6a43;--traco:dashed}
+:root[data-tema=painel]{--sobe:#1b2129;--acao:#69bdec;--feito:#c8f542;--no-feito:#141a05;--alerta:#ff8f70;--aqui:#c8f542;--raio:4px}
+:root[data-tema=claro]{--sobe:#eaf3f5;--acao:#12505b;--feito:#ffc928;--no-feito:#2b2100;--alerta:#c8372d;--aqui:#12505b;--raio:12px;--j-t:#4f6368;--j-g:#12505b}
+
+/* ---------- página: uma coluna no celular, duas no computador ---------- */
+.pagina,.pilha{display:grid;gap:var(--e4);align-content:start}
+.ap{font-size:var(--f1);color:var(--apoio);font-weight:400}
+
+/* ---------- cartão: o próximo a pagar ---------- */
+.cartao{background:var(--sobe);padding:var(--e3);display:grid;gap:var(--e2) var(--e3);border:var(--fio);border-radius:var(--raio);clip-path:var(--corte)}
+.cartao .topo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e3);align-items:center}
+.cartao .diz{display:grid;gap:var(--e1);text-align:left;background:none;border:0;padding:0;justify-items:start}
+.cartao .num{font-size:var(--f4);font-weight:600;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cartao p{font-size:var(--f2)}
+
+/* ---------- botão principal: só um por tela ---------- */
+.b1{height:48px;padding:0 var(--e4);border:0;border-radius:min(var(--raio),8px);background:var(--feito);color:var(--no-feito);font-size:var(--f2);font-weight:600}
+
+/* ---------- linha: já mostra o número, e abre com um toque ---------- */
+.linhas{display:grid;align-content:start;border-bottom:1px var(--traco) var(--linha)}
+.ln>summary{display:block;list-style:none;min-height:0;font-weight:400;cursor:pointer}.ln>summary::-webkit-details-marker{display:none}.ln>summary::before,.ln[open]>summary::before{content:none}
+.li{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 10px;gap:var(--e2) 12px;align-items:center;min-height:60px;padding:var(--e2) 0;border:0;border-top:1px var(--traco) var(--linha);background:none;text-align:left;font-size:var(--f2);line-height:1.35}
+.li .ap{display:block}.li .tit.forte{font-weight:600}
+.li .v{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.li::after{content:"";width:8px;height:8px;border:solid var(--apoio);border-width:0 2px 2px 0;transform:rotate(-45deg);justify-self:start;margin-left:-2px}
+.ln[open]>summary>.li::after{transform:translateY(-2px) rotate(45deg)}
+.bola{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--alerta);margin-right:var(--e2);vertical-align:2px}
+
+/* ---------- dentro da linha aberta: tudo na letra de apoio ---------- */
+.dentro{display:grid;gap:var(--e3);padding:var(--e1) 0 var(--e4);font-size:var(--f1)}
+.dentro p,.dentro .nota{font-size:var(--f1);color:var(--apoio);max-width:68ch}.dentro p b{color:var(--ink)}
+.dentro table,.dentro th,.dentro .bh .t,.dentro .leg,.dentro .comp span,.dentro .comp b,.dentro .comp .cab b{font-size:var(--f1)}
+.dentro table.kv td{padding-block:6px;border-bottom:0}.dentro table.kv td:last-child{font-weight:500}
+.dentro .graf text{font-size:var(--f1)}.dentro h3{font-size:var(--f2);font-weight:600}.dentro h3:empty{display:none}
+.dentro details>summary{font-size:var(--f1);font-weight:400;color:var(--acao)}#tela .dentro a{color:var(--acao)}
+.dentro .kpi span.num{font-size:var(--f3);font-weight:600}.dentro .kpi span{font-size:var(--f1)}
+.dentro .scroll{margin-inline:0;padding-inline:0}
+#tela .dentro :is(table,td,.bh .t b,.comp b){font-family:inherit!important;letter-spacing:normal}
+#tela .dentro .comp :is(.cab,.fim){margin-inline:0;padding-inline:0;background:none;border-radius:0}#tela .dentro .comp .cab{position:static;border-bottom:1px solid var(--apoio)}#tela .dentro .comp .fim{border-top:1px solid var(--apoio)}.dentro .comp .cab b{color:var(--apoio);font-weight:400}
+#tela .dentro .comp>div:not(.cab,.fim){border-bottom:1px var(--traco) var(--linha)}
+.dentro .kpi div{align-content:space-between}
+
+/* ---------- filtro ---------- */
+.sel{display:flex;gap:var(--e4);border-bottom:1px var(--traco) var(--linha)}
+.sel button{min-height:44px;padding:0;border:0;background:none;color:var(--apoio);font-size:var(--f2);white-space:nowrap}
+.sel button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--acao)}
+
+/* ---------- boleto: o círculo marca como pago, o resto abre os detalhes ---------- */
+.bos{list-style:none;margin:0;padding:0}
+.bos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--e2);align-items:center;min-height:60px;padding:var(--e1) 0;border-top:1px var(--traco) var(--linha)}
+.sel+[data-o] .bos li:first-child{border-top:0}
+.marca{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.marca i{width:26px;height:26px;border:2px solid var(--acao);border-radius:50%;display:grid;place-items:center}
+.marca.venceu i{border-color:var(--alerta)}
+.marca[aria-pressed=true] i{background:var(--feito);border-color:var(--feito)}
+.marca[aria-pressed=true] i::after{content:"";width:6px;height:11px;border:solid var(--no-feito);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.bos .diz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e2);align-items:center;min-height:52px;padding:0;border:0;background:none;text-align:left;font-size:var(--f2);line-height:1.35}
+.bos .ap{display:block}.bos .v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vai{min-height:48px;padding:0;border:0;background:none;color:var(--acao);font-size:var(--f2);text-align:left}
+.lista-vazia{padding:var(--e3) 0}
+
+/* ---------- janelas: uma por boleto, de baixo para cima, como um prédio ---------- */
+.obra{display:grid;gap:var(--e2)}.obra .tit{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e3);font-size:var(--f2);font-weight:600}
+.janelas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e1);padding:var(--e1);margin-inline:calc(-1*var(--e1));background:var(--j-f,#0c3f48);border-radius:min(var(--raio),8px)}
+.janelas i{height:14px;border-radius:1px;background:var(--j-o,#4f8f9b)}.janelas i.vazia{visibility:hidden}
+.janelas i.parte{background:linear-gradient(90deg,var(--feito) var(--p),var(--j-o,#4f8f9b) var(--p))}
+.janelas i.pago{background:var(--feito)}.janelas i.venceu{background:var(--j-v,#ff8a78)}.janelas i.prox{outline:2px solid #fff;outline-offset:-1px}
+
+#aviso{font-size:var(--f1)}
+
+/* ---------- topo e menu, iguais em todas as abas ---------- */
+#topo{padding:var(--e3) var(--e3) var(--e2);background:transparent;color:var(--ink)}
+#topo h1{font-size:var(--f3);font-weight:600;line-height:1.2}
+#est{font-size:var(--f1);color:var(--apoio)}
+.qual{font-size:var(--f1);font-weight:600;margin-right:var(--e2)}.qual::after{content:" ·";font-weight:400;opacity:.7}
+:root[data-tema=claro] #topo{background:var(--pet);color:#fff;padding-bottom:var(--e3)}:root[data-tema=claro] #est{color:#cfe3e7}
+#tela{padding-top:var(--e3)}
+#nav{background:var(--bg);border-top:1px var(--traco) var(--linha)}
+#nav a{font-weight:400;gap:var(--e1)}#nav a[aria-current]{color:var(--aqui);font-weight:600}
+#nav svg{width:24px;height:24px;padding:0}
+#lado a[aria-current]{background:none;color:var(--am);font-weight:600;box-shadow:inset 2px 0 var(--am);border-radius:0}:root[data-tema=claro] #lado a[aria-current]{color:#fff}
+
+@media(min-width:960px){.pagina.larga{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5)}#topo{padding:var(--e4) var(--e5) var(--e2)}:root[data-tema=claro] #topo{padding-bottom:var(--e3)}.janelas i{height:18px}}
+@media(max-width:380px){.b1{padding:0 var(--e3)}}
+@media(max-width:359px){.sel{gap:var(--e3)}.cartao .topo{grid-template-columns:minmax(0,1fr)}}
